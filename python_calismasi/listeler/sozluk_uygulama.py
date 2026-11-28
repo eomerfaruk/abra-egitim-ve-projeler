@@ -25,5 +25,6 @@ ogrenci_no = int(input("ogrenci no:"))
 ogrenci = ogrenciler[ogrenci_no]
 ortlama = (ogrenci["notlar"][0] + ogrenci["notlar"][1] + ogrenci["notlar"][2])/3 # sozlukte ogrenci bilgisi olan notlar keysinden 3 değeri alıp ortalama bulunur
 
+print(type(ogrenci))
 print(ogrenci)
 print(ortlama)
