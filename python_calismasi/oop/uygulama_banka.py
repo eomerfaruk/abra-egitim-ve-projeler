@@ -1,7 +1,4 @@
 
-
-
-
 class BankaHesabi:
 
     def __init__(self  , hesabsahibi):
@@ -27,7 +24,7 @@ class BankaHesabi:
 
             
 
-if __name__ == '__main__':
+if __name__ == '__main__': #main fonksiyon kısmı derlenme burdan baslar
 
     hesap = BankaHesabi("omer")
     hesap.parayatir(10000)
