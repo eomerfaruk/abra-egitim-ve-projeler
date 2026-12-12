@@ -18,16 +18,16 @@ class UserRepository:
 
         self.loadUsers()
 
-    def loadUsers(self):
+    def loadUsers(self): #json dosyasından alınan user bilgileri dict seklinde list'e ekler
 
-        if os.path.exists("users.json"):
+        if os.path.exists("users.json"): #  dosya yolunda belirtilen dosya varmı diye sorgulanır
             with open("users.json","r" , encoding="utf-8") as file :
                 
-                users = json.load(file) # json dosyasındaki dict bilgileri alırız
+                users = json.load(file) # json dosyasındaki  json dict yapılı bilgileri alırız
                 for user in users :
-                    user  = json.loads(user) # alınan  veriler dict yapısan cevrilir
+                    user  = json.loads(user) # alınan  veriler dict yapısına cevrilir
                     newUser = User(username = user['username'] , password = user["password"] , email = user["email"] )
-
+                    self.users.append(newUser)
 
             print(self.users)
             
