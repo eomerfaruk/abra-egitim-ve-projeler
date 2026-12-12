@@ -1,1 +1,1 @@
-omer erdem  omer erdemomer erdem  omer erdem0.0014405000001715962
+omer erdem  omer erdemomer erdem  omer erdem0.0014405000001715962{'metin': 'omer erdem', ' toplam  kelime sayisi:': 2, 'ortalama kelime uzunlugu': 4.5, 'cumle sayýsý : ': 1, 'en sýk kullanýlan kelime': 'omer', 'gecen sure': 3.119999746559188e-05}{'metin': 'erdem erdem', ' toplam  kelime sayisi:': 2, 'ortalama kelime uzunlugu': 4.5, 'cumle sayýsý : ': 1, 'en sýk kullanýlan kelime': 'omer', 'gecen sure': 8.273457300005248}

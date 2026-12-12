@@ -7,7 +7,7 @@ ort_kelime_uzunlugu = 0
 
 metin = input(" metin gir : ")
 cumle_sayisi  += 1
-sozluk = {"metin": metin, " toplam  kelime sayisi:" : kelime_sayisi , "ortalama kelime uzunlugu" : ort_kelime_uzunlugu ,"cumle sayısı : ":cumle_sayisi,"en sık kullanılan kelime" : 0 }
+sozluk = {}
 
 
 while 1: 
@@ -15,9 +15,9 @@ while 1:
     print("1- metin analizi  \n 2- kelime arama 3- metin girme \n 4- kelime degistirme \n 5- cık ")
 
     if secim == 1:
-
+        basla = time.perf_counter()
         metin_liste = metin.split()
-
+        kelime_uzunluk = 0
         for kelime in metin_liste:
             kelime_sayisi += 1
             kelime_uzunluk += len(kelime)
@@ -38,24 +38,25 @@ while 1:
                 
                 kelime_sayilari[kelime] = 1
 
-                en_sik = max(kelime_sayilari, key=kelime_sayilari.get)
+        en_sik = max(kelime_sayilari, key=kelime_sayilari.get)
+        bitis = time.perf_counter()
 
-        sozluk = {"metin": metin, " toplam  kelime sayisi:" : kelime_sayisi , "ortalama kelime uzunlugu" : ort_kelime_uzunlugu ,"cumle sayısı : ":cumle_sayisi,"en sık kullanılan kelime" : en_sik }
+        sure = bitis - basla
+        sozluk = {"metin": metin, " toplam  kelime sayisi:" : kelime_sayisi , "ortalama kelime uzunlugu" : ort_kelime_uzunlugu ,"cumle sayısı : ":cumle_sayisi,"en sık kullanılan kelime" : en_sik ,"gecen sure":sure}
 
         with open("raporlama.txt","a+") as file :
 
-            file.write(sozluk)
+            file.write(str(sozluk))
 
 
     elif secim == 2:
-        kelime = input("metinde aranacak kelimeyi girin")
 
+        kelime = input("metinde aranacak kelimeyi girin")
         index = metin.find(kelime)
         
         while index == -1:
             
             kelime = input("dogru kelime girin")
-
         kac_kez_gecti = metin.count(kelime)    
 
     
@@ -65,7 +66,7 @@ while 1:
         cumle_sayisi += 1
     
     elif secim == 4:
-
+        basla = time.perf_counter()
         degisim = input("kelimegirin")
         degistirilecek_kelime = input("metindeki hangi kelşmeyle degisirilecek")
         index = metin.find(degistirilecek_kelime)
@@ -74,10 +75,13 @@ while 1:
             degisim = input("tekrar gir.")
 
         metin = metin.replace(degisim , degistirilecek_kelime)
-        sozluk["metin"] = metin
+        bitis = time.perf_counter()
+        sure =bitis -  basla
 
+        sozluk["metin"] = metin
+        sozluk["gecen sure"] = sure
         with open("raporlama.txt","a+") as file :
-            file.write(sozluk)
+            file.write(str(sozluk))
 
 
     else:
