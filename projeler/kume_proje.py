@@ -4,7 +4,7 @@ import time
 
 
 # 2- JSON dosyasındaki verileri oku
-with open(dosya_adi, "r", encoding="utf-8") as file:
+with open("kume.json", "r", encoding="utf-8") as file:
     veriler = json.load(file)
 
 # 3- Listeleri kümeye dönüştür
