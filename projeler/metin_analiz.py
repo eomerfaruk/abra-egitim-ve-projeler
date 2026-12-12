@@ -57,7 +57,8 @@ while 1:
         while index == -1:
             
             kelime = input("dogru kelime girin")
-        kac_kez_gecti = metin.count(kelime)    
+        kac_kez_gecti = metin.count(kelime) 
+        print(f"{kelime} kelimesi {kac_kez_gecti} kadar metinde var")   
 
     
     elif secim == 3:
@@ -67,7 +68,7 @@ while 1:
     
     elif secim == 4:
         basla = time.perf_counter()
-        degisim = input("kelimegirin")
+        degisim = input("kelime girin ")
         degistirilecek_kelime = input("metindeki hangi kelşmeyle degisirilecek")
         index = metin.find(degistirilecek_kelime)
         
