@@ -124,10 +124,17 @@ if __name__ == '__main__':
             b4_tiklandi()
             message = client.recv_json()
             alinan_kitaplar.append(message)
-            print("kitap alindi")
 
         elif secim == 5:
             b5_tiklandi()
+            message = client.recv_json()
+            print(message)
+
+        elif secim == 6:
+            b6_tiklandi()
+            message = client.recv_json()
+            print(message)
+    
 
 
 

@@ -85,10 +85,26 @@ while True:
         
     
     elif message["secim"] == 5:
-        pass
+        isTrue = False
+        for kitap in kutuphane:
+        
+            if kitap["ad"] == message["ad"]:
+                isTrue = True
+                kitap["adet"] += message["adet"]
+                with open("kutuphane.json", "r", encoding="utf-8") as file:
+                    kutuphane = json.load(file) # dosyadaki json verisini okur
+                                                        
+                with open("kutuphane.json", "w", encoding="utf-8") as file:
+                    json.dump(kutuphane, file, ensure_ascii=False, indent=4) # güncellenmis liste json dosyasına yazar                
+
+                server.send_json({"durum":"basarılı transfer" })                    
+                break 
+
+        if isTrue != True:
+            server.send_json({"durum": "hatalı kıtap adı"})
     
-    else :
-        print("hatalı mesaj")
+    elif message["secim"] == 6 :
+        server.send_json({"durum":"cikis"})
 
     server.send_json(message) # baglanan istemciye mesaj gönderilir
 
