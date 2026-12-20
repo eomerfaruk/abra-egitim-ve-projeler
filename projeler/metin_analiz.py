@@ -11,9 +11,9 @@ sozluk = {}
 
 
 while 1: 
-    secim = int(input("secim"))
+    
     print("1- metin analizi  \n 2- kelime arama 3- metin girme \n 4- kelime degistirme \n 5- cık ")
-
+    secim = int(input("secim"))
     if secim == 1:
         basla = time.perf_counter()
         metin_liste = metin.split()
@@ -75,7 +75,7 @@ while 1:
         while index == -1:
             degisim = input("tekrar gir.")
 
-        metin = metin.replace(degisim , degistirilecek_kelime)
+        metin = metin.replace(degistirilecek_kelime , degisim)
         bitis = time.perf_counter()
         sure =bitis -  basla
 
@@ -83,8 +83,7 @@ while 1:
         sozluk["gecen sure"] = sure
         with open("raporlama.txt","a+") as file :
             file.write(str(sozluk))
-
-
     else:
+        
         break
 
