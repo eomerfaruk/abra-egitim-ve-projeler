@@ -81,7 +81,7 @@ for kelime in metin_read:
 
         sifre_harf = sifre[harf]
         sifre_kelime = sifre_kelime + sifre_harf
-
+        
 
 
 with open("sifre.txt" , "w") as file:
